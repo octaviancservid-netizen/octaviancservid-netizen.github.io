@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Occhio! · Avvisi autovelox per Android Auto</title>
+<meta name="description" content="Occhio! ti avvisa prima di autovelox, Tutor e telecamere ai semafori mentre usi Android Auto. Solo Italia.">
+<meta name="theme-color" content="#111113">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #111113; --surface: #1A1A1D; --surface-high: #26262A; --outline: #2C2C31;
+    --red: #D9191E; --red-text: #FF6A5C; --tutor: #5AA0FF; --semaforo: #F5B000;
+    --text: #F4F3F0; --text2: #A9A8A4; --text3: #85847F;
+  }
+  * { box-sizing: border-box; }
+  html {
+    background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+  /* One language at a time: the page is Italian unless English was chosen. */
+  html[lang="it"] .en, html[lang="en"] .it { display: none; }
+
+  header, main, footer { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding-top: 20px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand .wordmark { height: 30px; width: auto; display: block; }
+  .lang {
+    width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer;
+    background: var(--surface); color: var(--text); font: 700 16px/1 inherit; letter-spacing: .04em;
+  }
+  .lang:focus-visible, .cta:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+  .hero { text-align: center; padding: 40px 0 24px; }
+  .rings { position: relative; width: 260px; height: 260px; margin: 0 auto 28px; display: grid; place-items: center; }
+  .rings::before, .rings::after {
+    content: ""; position: absolute; border-radius: 50%; border: 1px solid var(--surface-high);
+  }
+  .rings::before { inset: 0; }
+  .rings::after { inset: 34px; }
+  .rings img { width: 140px; height: 140px; position: relative; }
+  h1 {
+    margin: 0 auto; max-width: 15em; font-size: clamp(30px, 6vw, 52px); line-height: 1.05;
+    font-weight: 800; letter-spacing: -.01em;
+  }
+  .lead { margin: 18px auto 0; max-width: 34em; color: var(--text2); font-size: 18px; line-height: 1.5; }
+  .cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 30px;
+    min-height: 60px; padding: 0 30px; border-radius: 18px; background: var(--red); color: #fff;
+    font-weight: 700; font-size: 18px; text-decoration: none;
+  }
+  .cta svg { width: 22px; height: 22px; }
+  .note { margin: 14px 0 0; color: var(--text3); font-size: 15px; }
+
+  .features {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;
+    padding: 36px 0 48px; margin: 0; list-style: none;
+  }
+  .features li { background: var(--surface); border-radius: 22px; padding: 22px 22px 24px; }
+  .features h2 { margin: 14px 0 8px; font-size: 19px; line-height: 1.25; }
+  .features p { margin: 0; color: var(--text2); font-size: 16px; line-height: 1.5; }
+  .dots { display: flex; gap: 6px; height: 12px; }
+  .dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+
+  footer {
+    margin-top: auto; padding-top: 22px; padding-bottom: 28px; border-top: 1px solid var(--outline);
+    color: var(--text3); font-size: 14px; line-height: 1.55;
+  }
+  footer p { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="./" aria-label="Occhio!">
+    <img src="sign.svg" alt="" width="40" height="40">
+    <img class="wordmark" src="wordmark.svg" alt="Occhio!" width="99" height="30">
+  </a>
+  <button class="lang" id="lang" type="button" aria-label="English">EN</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="rings"><img src="sign.svg" alt="" width="140" height="140"></div>
+    <h1>
+      <span class="it">Avvisi autovelox in Italia, su Android Auto.</span>
+      <span class="en">Speed camera alerts for Italy, on Android Auto.</span>
+    </h1>
+    <p class="lead">
+      <span class="it">Occhio! ti avvisa prima di autovelox, Tutor e telecamere ai semafori mentre guidi con Android Auto. Si accende da solo quando colleghi il telefono all’auto.</span>
+      <span class="en">Occhio! warns you before speed cameras, Tutor zones and red-light cameras while you drive with Android Auto. It switches on by itself when you connect your phone to the car.</span>
+    </p>
+    <a class="cta" href="https://play.google.com/store/apps/details?id=com.octocode.occhio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+      <span class="it">Scarica su Google Play</span>
+      <span class="en">Get it on Google Play</span>
+    </a>
+    <p class="note"><span class="it">Gratis, con pubblicità. Solo per l’Italia.</span><span class="en">Free, with ads. Italy only.</span></p>
+  </section>
+
+  <ul class="features">
+    <li>
+      <div class="dots"><i style="background:var(--red)"></i><i style="background:var(--tutor)"></i><i style="background:var(--semaforo)"></i></div>
+      <h2><span class="it">Autovelox, Tutor e semafori</span><span class="en">Speed cameras, Tutor, red lights</span></h2>
+      <p><span class="it">Un avviso prima di ogni telecamera, con la distanza e, quando è noto, il limite. Nelle zone Tutor vedi la tua velocità media.</span><span class="en">A warning before every camera, with the distance and, when known, the limit. In Tutor zones you see your average speed.</span></p>
+    </li>
+    <li>
+      <div class="dots"><i style="background:var(--red)"></i></div>
+      <h2><span class="it">Parte da solo</span><span class="en">Starts by itself</span></h2>
+      <p><span class="it">Gli avvisi si accendono quando colleghi il telefono ad Android Auto e si spengono quando lo scolleghi.</span><span class="en">Alerts switch on when you connect your phone to Android Auto and off when you disconnect it.</span></p>
+    </li>
+    <li>
+      <div class="dots"><i style="background:var(--red)"></i></div>
+      <h2><span class="it">Storico dei viaggi</span><span class="en">Trip history</span></h2>
+      <p><span class="it">Ogni viaggio, da dove parti a dove arrivi, con la tua velocità a ogni autovelox passato.</span><span class="en">Every trip, from where you start to where you stop, with your speed at each camera you passed.</span></p>
+    </li>
+    <li>
+      <div class="dots"><i style="background:var(--red)"></i></div>
+      <h2><span class="it">Dati aggiornati ogni mese</span><span class="en">Data updated every month</span></h2>
+      <p><span class="it">La banca dati delle telecamere in Italia si aggiorna da sola, una volta al mese.</span><span class="en">The camera database for Italy updates itself once a month.</span></p>
+    </li>
+  </ul>
+</main>
+
+<footer>
+  <p><span class="it">Occhio! aiuta a ricordare i limiti, non li sostituisce: guida sempre con attenzione e rispetta la segnaletica.</span><span class="en">Occhio! helps you remember the limits; it does not replace them. Always drive carefully and follow the road signs.</span></p>
+  <p><span class="it">Android Auto è un marchio di Google LLC.</span><span class="en">Android Auto is a trademark of Google LLC.</span></p>
+  <p>© 2026 octocode</p>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var button = document.getElementById('lang');
+    function apply(lang) {
+      root.lang = lang;
+      button.textContent = lang === 'it' ? 'EN' : 'IT';
+      button.setAttribute('aria-label', lang === 'it' ? 'English' : 'Italiano');
+      document.title = lang === 'it'
+        ? 'Occhio! · Avvisi autovelox per Android Auto'
+        : 'Occhio! · Speed camera alerts for Android Auto';
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('occhio.lang'); } catch (e) {}
+    apply(saved === 'en' ? 'en' : 'it');
+    button.addEventListener('click', function () {
+      var next = root.lang === 'it' ? 'en' : 'it';
+      apply(next);
+      try { localStorage.setItem('occhio.lang', next); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>
