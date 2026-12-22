@@ -30,7 +30,19 @@
     width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer;
     background: var(--surface); color: var(--text); font: 700 16px/1 inherit; letter-spacing: .04em;
   }
-  .lang:focus-visible, .cta:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  .top { display: flex; align-items: center; gap: 8px; }
+  .toplink {
+    display: inline-flex; align-items: center; min-height: 52px; padding: 0 14px; border-radius: 26px;
+    color: var(--text2); font-weight: 600; font-size: 16px; text-decoration: none;
+  }
+  .toplink:hover { color: var(--text); }
+  .lang:focus-visible, .cta:focus-visible, .toplink:focus-visible, .policy a:focus-visible, footer a:focus-visible {
+    outline: 2px solid var(--text); outline-offset: 3px;
+  }
+  @media (max-width: 360px) {
+    .brand .wordmark { height: 24px; }
+    .toplink { padding: 0 8px; }
+  }
 
   .hero { text-align: center; padding: 40px 0 24px; }
   .rings { position: relative; width: 260px; height: 260px; margin: 0 auto 28px; display: grid; place-items: center; }
@@ -63,12 +75,37 @@
   .dots { display: flex; gap: 6px; height: 12px; }
   .dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
 
+  /* The privacy policy: this page is the address given to Google Play and to the consent form. */
+  .policy { border-top: 1px solid var(--outline); padding: 40px 0 48px; scroll-margin-top: 12px; }
+  .policy > div { max-width: 44em; }
+  .policy h2 {
+    margin: 0 0 8px; font-size: clamp(26px, 4.5vw, 36px); line-height: 1.1; font-weight: 800; letter-spacing: -.01em;
+  }
+  .policy .updated { margin: 0 0 22px; color: var(--text3); font-size: 15px; line-height: 1.5; }
+  .policy h3 { margin: 30px 0 8px; font-size: 19px; line-height: 1.25; }
+  .policy p, .policy li { color: var(--text2); font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
+  .policy p { margin: 0 0 12px; }
+  .policy ul { margin: 0 0 12px; padding-left: 1.2em; }
+  .policy li { margin: 0 0 6px; }
+  .policy strong { color: var(--text); font-weight: 600; }
+  .policy a, footer a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
   footer {
     margin-top: auto; padding-top: 22px; padding-bottom: 28px; border-top: 1px solid var(--outline);
     color: var(--text3); font-size: 14px; line-height: 1.55;
   }
   footer p { margin: 0 0 6px; }
 </style>
+<script>
+  /* Before anything is drawn: the language chosen on this page, otherwise Italian for a browser
+     set to Italian and English for any other. */
+  (function () {
+    var lang = null;
+    try { lang = localStorage.getItem('occhio.lang'); } catch (e) {}
+    if (lang !== 'it' && lang !== 'en') lang = /^it\b/i.test(navigator.language || 'it') ? 'it' : 'en';
+    document.documentElement.lang = lang;
+  })();
+</script>
 </head>
 <body>
 <header>
@@ -76,7 +113,10 @@
     <img src="sign.svg" alt="" width="40" height="40">
     <img class="wordmark" src="wordmark.svg" alt="Occhio!" width="99" height="30">
   </a>
-  <button class="lang" id="lang" type="button" aria-label="English">EN</button>
+  <div class="top">
+    <a class="toplink" href="#privacy">Privacy</a>
+    <button class="lang" id="lang" type="button" aria-label="English">EN</button>
+  </div>
 </header>
 
 <main>
@@ -87,15 +127,15 @@
       <span class="en">Speed camera alerts for Italy, on Android Auto.</span>
     </h1>
     <p class="lead">
-      <span class="it">Occhio! ti avvisa prima di autovelox, Tutor e telecamere ai semafori mentre guidi con Android Auto. Si accende da solo quando colleghi il telefono all’auto.</span>
-      <span class="en">Occhio! warns you before speed cameras, Tutor zones and red-light cameras while you drive with Android Auto. It switches on by itself when you connect your phone to the car.</span>
+      <span class="it">Occhio! ti avvisa prima di autovelox, Tutor e telecamere ai semafori mentre guidi con Android Auto. Apri l’app e gli avvisi partono quando colleghi il telefono all’auto; con Premium partono da soli, anche ad app chiusa.</span>
+      <span class="en">Occhio! warns you before speed cameras, Tutor zones and red-light cameras while you drive with Android Auto. Open the app and the alerts start when you connect your phone to the car; with Premium they start by themselves, even with the app closed.</span>
     </p>
     <a class="cta" href="https://play.google.com/store/apps/details?id=com.octocode.occhio">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
       <span class="it">Scarica su Google Play</span>
       <span class="en">Get it on Google Play</span>
     </a>
-    <p class="note"><span class="it">Gratis, con pubblicità. Solo per l’Italia.</span><span class="en">Free, with ads. Italy only.</span></p>
+    <p class="note"><span class="it">Gratis, con pubblicità. Niente pubblicità con Occhio! Premium. Solo per l’Italia.</span><span class="en">Free, with ads. No ads with Occhio! Premium. Italy only.</span></p>
   </section>
 
   <ul class="features">
@@ -106,8 +146,8 @@
     </li>
     <li>
       <div class="dots"><i style="background:var(--red)"></i></div>
-      <h2><span class="it">Parte da solo</span><span class="en">Starts by itself</span></h2>
-      <p><span class="it">Gli avvisi si accendono quando colleghi il telefono ad Android Auto e si spengono quando lo scolleghi.</span><span class="en">Alerts switch on when you connect your phone to Android Auto and off when you disconnect it.</span></p>
+      <h2><span class="it">Parte con Android Auto</span><span class="en">Starts with Android Auto</span></h2>
+      <p><span class="it">Apri Occhio! prima di partire: gli avvisi si accendono quando colleghi il telefono ad Android Auto e si spengono quando lo scolleghi. Con Premium non serve aprire l’app.</span><span class="en">Open Occhio! before you set off: alerts switch on when you connect your phone to Android Auto and off when you disconnect it. With Premium there is no need to open the app.</span></p>
     </li>
     <li>
       <div class="dots"><i style="background:var(--red)"></i></div>
@@ -116,15 +156,144 @@
     </li>
     <li>
       <div class="dots"><i style="background:var(--red)"></i></div>
-      <h2><span class="it">Dati aggiornati ogni mese</span><span class="en">Data updated every month</span></h2>
-      <p><span class="it">La banca dati delle telecamere in Italia si aggiorna da sola, una volta al mese.</span><span class="en">The camera database for Italy updates itself once a month.</span></p>
+      <h2><span class="it">Dati sempre aggiornati</span><span class="en">Data kept up to date</span></h2>
+      <p><span class="it">La banca dati delle telecamere in Italia si aggiorna da sola: una volta al mese, ogni giorno con Premium.</span><span class="en">The camera database for Italy updates itself: once a month, every day with Premium.</span></p>
     </li>
   </ul>
+
+  <section class="policy" id="privacy">
+    <div class="it" lang="it">
+      <h2>Informativa sulla privacy</h2>
+      <p class="updated">Occhio! per Android (com.octocode.occhio), di octocode · Ultimo aggiornamento: 22 dicembre 2026</p>
+
+      <h3>In breve</h3>
+      <ul>
+        <li>Nessun account: Occhio! non ti chiede mai nome, e-mail o numero di telefono.</li>
+        <li>La tua posizione, i tuoi viaggi e le tue velocità restano sul telefono. Lo sviluppatore non ha un server e non li riceve mai.</li>
+        <li>La versione gratuita mostra annunci di Google AdMob e Appodeal, che usano l’ID pubblicità del telefono e, solo se acconsenti, possono usarne la posizione.</li>
+        <li>Statistiche d’uso e rapporti sugli arresti anomali vanno a Google Firebase, mai con una posizione, un percorso o una velocità.</li>
+      </ul>
+
+      <h3>Chi è il titolare</h3>
+      <p>Lo sviluppatore di Occhio!, octocode (il nome indicato su Google Play), è il titolare del trattamento dei dati descritti in questa pagina. Per domande o richieste sulla privacy scrivi a <a href="mailto:cservidoctavian@gmail.com">cservidoctavian@gmail.com</a>.</p>
+
+      <h3>La tua posizione</h3>
+      <p>Occhio! usa la posizione precisa del telefono per avvisarti delle telecamere sulla tua strada: calcola dove sei, a che velocità vai e quali telecamere hai davanti. La posizione viene letta solo quando serve: durante una guida, cioè mentre gli avvisi sono attivi (anche con l’app in background o lo schermo spento: per questo chiede «Consenti sempre»), e mentre guardi la mappa. Tutti i calcoli avvengono sul telefono.</p>
+      <p>La posizione esce dal telefono solo in questi casi:</p>
+      <ul>
+        <li><strong>Nomi dei luoghi nello storico.</strong> Per dare un nome al punto in cui un viaggio comincia e finisce e alle telecamere che hai superato, quelle posizioni vengono inviate al servizio indirizzi del telefono (sulla maggior parte dei telefoni è di Google), quando c’è internet.</li>
+        <li><strong>Mappa.</strong> Lo sfondo della mappa viene scaricato da OpenFreeMap mentre la guardi: i suoi server vedono quale zona stai guardando, insieme al tuo indirizzo IP.</li>
+        <li><strong>Annunci</strong>, solo con il tuo consenso: vedi «Annunci» più sotto.</li>
+      </ul>
+
+      <h3>Viaggi e storico</h3>
+      <p>Ogni guida viene salvata come viaggio (percorso, distanza, orari, velocità massima), insieme alle telecamere superate e alla tua velocità in quel punto. Lo storico è salvato sul telefono; se hai attivato il backup di Android, è incluso nel backup del tuo account Google insieme agli altri dati dell’app. Puoi cancellarlo quando vuoi dalla scheda Storico: per 30 giorni lo puoi ripristinare, poi viene eliminato dal telefono. Disinstallare l’app o cancellarne i dati lo elimina subito dal telefono.</p>
+
+      <h3>Dati delle telecamere</h3>
+      <p>L’elenco delle telecamere e la mappa delle autostrade sono uguali per tutti: l’app li scarica per l’intera Italia dai server pubblici di OpenStreetMap (Overpass API: overpass-api.de, overpass.private.coffee, maps.mail.ru, overpass.kumi.systems) e da mapatlas.eu. Queste richieste non dicono dove ti trovi; come per qualsiasi sito, il server vede il tuo indirizzo IP.</p>
+
+      <h3>Annunci</h3>
+      <p>Occhio! è gratuito e mostra annunci sul telefono, mai sullo schermo dell’auto. Li forniscono Google AdMob e, quando Google non ha un annuncio, Appodeal con i suoi partner (BidMachine, AppLovin, Unity Ads, Liftoff, Digital Turbine e gli altri elencati nel modulo del consenso). Per mostrare e misurare gli annunci e prevenire le frodi, queste società ricevono: l’ID pubblicità del telefono, l’indirizzo IP (da cui ricavano una posizione approssimativa), informazioni sul dispositivo (marca, modello, versione di Android, lingua, tipo di rete) e quali annunci sono stati mostrati o toccati. Se acconsenti nel modulo del consenso e l’app ha il permesso di posizione, Appodeal e i suoi partner possono usare anche la posizione del telefono, approssimativa o precisa, per scegliere gli annunci.</p>
+      <p>Nello Spazio economico europeo, nel Regno Unito e in Svizzera, al primo avvio l’app ti chiede che cosa preferisci con un modulo del consenso: puoi acconsentire, negare il consenso o scegliere finalità per finalità, e cambiare idea quando vuoi in Impostazioni, alla voce «Scelte sulla privacy degli annunci». Se neghi il consenso, gli annunci non sono personalizzati e possono essercene meno. Puoi anche reimpostare o eliminare l’ID pubblicità nelle impostazioni di Android. Con Occhio! Premium non ci sono annunci e l’app non ne richiede.</p>
+      <p>Per saperne di più: <a href="https://policies.google.com/technologies/partner-sites">come Google usa i dati delle app che usano i suoi servizi</a> e l’<a href="https://www.appodeal.com/privacy-policy">informativa sulla privacy di Appodeal</a>.</p>
+
+      <h3>Statistiche e arresti anomali</h3>
+      <p>Per capire come viene usata l’app e correggerne gli errori, Occhio! usa due servizi di Google:</p>
+      <ul>
+        <li><strong>Google Analytics per Firebase</strong>: quali schermate apri, quando una guida comincia e finisce (com’è partita, quanti minuti è durata, quanti avvisi ha dato), il tipo di telecamera di ogni avviso, la lingua dell’app, e ciò che il servizio registra da solo (prima apertura, sessioni, versione dell’app, modello del dispositivo, versione di Android, paese, un identificativo dell’installazione).</li>
+        <li><strong>Firebase Crashlytics</strong>: quando l’app si blocca, un rapporto tecnico (il punto del codice, modello del dispositivo, versione di Android e dell’app, un identificativo dell’installazione, se gli avvisi erano attivi, la lingua dell’app).</li>
+      </ul>
+      <p>Mai la tua posizione, una telecamera, un percorso o una velocità. Nello Spazio economico europeo, nel Regno Unito e in Svizzera è il modulo del consenso a stabilire che cosa Analytics può memorizzare. Per saperne di più: <a href="https://firebase.google.com/support/privacy">privacy e sicurezza in Firebase</a>.</p>
+
+      <h3>Occhio! Premium</h3>
+      <p>Premium è un abbonamento facoltativo acquistato tramite Google Play. Il pagamento lo gestisce Google: lo sviluppatore non vede i dati della tua carta o del tuo conto e riceve da Google solo i dati dell’ordine (numero d’ordine, piano, data, paese, prezzo) e se l’abbonamento è attivo.</p>
+
+      <h3>Basi giuridiche, conservazione, trasferimenti</h3>
+      <ul>
+        <li><strong>Basi giuridiche (GDPR).</strong> Il tuo consenso, per gli annunci basati sui tuoi dati e per ciò che il modulo del consenso ti chiede: puoi revocarlo quando vuoi. L’esecuzione del servizio che chiedi: avvisi, storico, mappa, abbonamento. Il legittimo interesse a far funzionare l’app, correggerne gli errori e prevenire le frodi.</li>
+        <li><strong>Conservazione.</strong> I dati sul telefono restano finché non cancelli lo storico o i dati dell’app, o la disinstalli. I dati presso Google, Appodeal e i loro partner sono conservati per i tempi indicati nelle loro informative.</li>
+        <li><strong>Dove.</strong> Queste società possono trattare i dati anche fuori dallo Spazio economico europeo, ad esempio negli Stati Uniti, con le garanzie previste dal GDPR e descritte nelle loro informative.</li>
+      </ul>
+
+      <h3>I tuoi diritti</h3>
+      <p>Puoi chiedere di accedere ai tuoi dati, di correggerli o cancellarli, di limitarne il trattamento o di opporti, di riceverne una copia, e puoi revocare un consenso già dato: scrivi a <a href="mailto:cservidoctavian@gmail.com">cservidoctavian@gmail.com</a>. Poiché Occhio! non ha account, di norma lo sviluppatore non è in grado di sapere quali statistiche sono le tue; i dati sul telefono puoi cancellarli tu in qualsiasi momento. Hai anche il diritto di presentare un reclamo all’autorità di controllo: in Italia il <a href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</a>.</p>
+
+      <h3>Minori</h3>
+      <p>Occhio! è pensato per chi guida e non è rivolto ai bambini.</p>
+
+      <h3>Modifiche</h3>
+      <p>Se questa informativa cambia, la nuova versione viene pubblicata su questa pagina con la sua data.</p>
+    </div>
+
+    <div class="en" lang="en">
+      <h2>Privacy policy</h2>
+      <p class="updated">Occhio! for Android (com.octocode.occhio), by octocode · Last updated: 22 December 2026</p>
+
+      <h3>In short</h3>
+      <ul>
+        <li>No account: Occhio! never asks for your name, e-mail address or phone number.</li>
+        <li>Your position, your trips and your speeds stay on your phone. The developer has no server and never receives them.</li>
+        <li>The free version shows ads from Google AdMob and Appodeal, which use your phone’s advertising ID and, only if you agree, may use its position.</li>
+        <li>Usage statistics and crash reports go to Google Firebase, never with a position, a route or a speed.</li>
+      </ul>
+
+      <h3>Who is responsible</h3>
+      <p>The developer of Occhio!, octocode (the name shown on Google Play), is the controller of the data described on this page. For questions or requests about privacy write to <a href="mailto:cservidoctavian@gmail.com">cservidoctavian@gmail.com</a>.</p>
+
+      <h3>Your position</h3>
+      <p>Occhio! uses your phone’s precise position to warn you of the cameras on your road: it works out where you are, how fast you are going and which cameras lie ahead. It reads the position only when it is needed: during a drive, that is while the alerts are on (also with the app in the background or the screen off, which is why it asks for “Allow all the time”), and while you look at the map. All of this is worked out on the phone.</p>
+      <p>The position leaves the phone only in these cases:</p>
+      <ul>
+        <li><strong>Place names in the history.</strong> To name the places where a trip starts and ends, and the cameras you passed, those positions are sent to your phone’s address lookup (Google’s on most phones) when there is an internet connection.</li>
+        <li><strong>Map.</strong> The map’s background is downloaded from OpenFreeMap as you look at it: its servers see which area you are looking at, along with your IP address.</li>
+        <li><strong>Ads</strong>, only with your consent: see “Ads” below.</li>
+      </ul>
+
+      <h3>Trips and history</h3>
+      <p>Every drive is saved as a trip (route, distance, times, top speed), together with the cameras you passed and your speed there. The history is stored on your phone; if you have turned on Android’s backup, it is included in the backup of your Google account with the rest of the app’s data. You can clear it at any time on the History tab: for 30 days you can restore it, then it is deleted from the phone. Uninstalling the app or clearing its data removes it from the phone at once.</p>
+
+      <h3>Camera data</h3>
+      <p>The list of cameras and the highway map are the same for everyone: the app downloads them for the whole of Italy from OpenStreetMap’s public servers (Overpass API: overpass-api.de, overpass.private.coffee, maps.mail.ru, overpass.kumi.systems) and from mapatlas.eu. These requests say nothing about where you are; as with any website, the server sees your IP address.</p>
+
+      <h3>Ads</h3>
+      <p>Occhio! is free and shows ads on the phone, never on the car screen. They come from Google AdMob and, when Google has no ad, from Appodeal and its partners (BidMachine, AppLovin, Unity Ads, Liftoff, Digital Turbine and the others listed in the consent form). To show and measure ads and to prevent fraud, these companies receive: your phone’s advertising ID, the IP address (from which they derive an approximate location), information about the device (make, model, Android version, language, type of network) and which ads were shown or tapped. If you agree in the consent form and the app has the location permission, Appodeal and its partners may also use the phone’s position, approximate or precise, to choose ads.</p>
+      <p>In the European Economic Area, the United Kingdom and Switzerland the app asks for your choice with a consent form when it is first started: you can consent, refuse or choose purpose by purpose, and change your mind at any time in Settings, under “Ad privacy choices”. If you refuse, ads are not personalised and there may be fewer of them. You can also reset or delete the advertising ID in Android’s settings. With Occhio! Premium there are no ads and the app requests none.</p>
+      <p>More: <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from apps that use its services</a> and <a href="https://www.appodeal.com/privacy-policy">Appodeal’s privacy policy</a>.</p>
+
+      <h3>Statistics and crash reports</h3>
+      <p>To understand how the app is used and to fix its errors, Occhio! uses two Google services:</p>
+      <ul>
+        <li><strong>Google Analytics for Firebase</strong>: which screens you open, when a drive starts and ends (how it started, how many minutes it lasted, how many alerts it gave), the kind of camera of each alert, the app’s language, and what the service records by itself (first opening, sessions, app version, device model, Android version, country, an identifier of the installation).</li>
+        <li><strong>Firebase Crashlytics</strong>: when the app crashes, a technical report (the place in the code, device model, Android and app version, an identifier of the installation, whether the alerts were on, the app’s language).</li>
+      </ul>
+      <p>Never your position, a camera, a route or a speed. In the European Economic Area, the United Kingdom and Switzerland the consent form decides what Analytics may store. More: <a href="https://firebase.google.com/support/privacy">privacy and security in Firebase</a>.</p>
+
+      <h3>Occhio! Premium</h3>
+      <p>Premium is an optional subscription bought through Google Play. Google handles the payment: the developer does not see your card or bank details, and receives from Google only the order’s data (order number, plan, date, country, price) and whether the subscription is active.</p>
+
+      <h3>Legal bases, retention, transfers</h3>
+      <ul>
+        <li><strong>Legal bases (GDPR).</strong> Your consent, for ads based on your data and for what the consent form asks you: you can withdraw it at any time. Providing the service you ask for: alerts, history, map, subscription. The legitimate interest in keeping the app working, fixing its errors and preventing fraud.</li>
+        <li><strong>Retention.</strong> The data on your phone stays until you clear the history or the app’s data, or uninstall the app. The data held by Google, Appodeal and their partners is kept for the periods stated in their policies.</li>
+        <li><strong>Where.</strong> These companies may process data outside the European Economic Area too, for example in the United States, under the safeguards the GDPR requires, as described in their policies.</li>
+      </ul>
+
+      <h3>Your rights</h3>
+      <p>You can ask to access your data, to have it corrected or deleted, to restrict or object to its processing, to receive a copy of it, and you can withdraw a consent you gave: write to <a href="mailto:cservidoctavian@gmail.com">cservidoctavian@gmail.com</a>. Because Occhio! has no accounts, the developer normally cannot tell which statistics are yours; the data on your phone you can delete yourself at any time. You also have the right to complain to a supervisory authority: in Italy, the <a href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</a>.</p>
+
+      <h3>Children</h3>
+      <p>Occhio! is made for people who drive and is not directed at children.</p>
+
+      <h3>Changes</h3>
+      <p>If this policy changes, the new version is published on this page with its date.</p>
+    </div>
+  </section>
 </main>
 
 <footer>
   <p><span class="it">Occhio! aiuta a ricordare i limiti, non li sostituisce: guida sempre con attenzione e rispetta la segnaletica.</span><span class="en">Occhio! helps you remember the limits; it does not replace them. Always drive carefully and follow the road signs.</span></p>
   <p><span class="it">Android Auto è un marchio di Google LLC.</span><span class="en">Android Auto is a trademark of Google LLC.</span></p>
+  <p><a href="#privacy"><span class="it">Informativa sulla privacy</span><span class="en">Privacy policy</span></a> · <a href="mailto:cservidoctavian@gmail.com">cservidoctavian@gmail.com</a></p>
   <p>© 2026 octocode</p>
 </footer>
 
@@ -140,9 +309,7 @@
         ? 'Occhio! · Avvisi autovelox per Android Auto'
         : 'Occhio! · Speed camera alerts for Android Auto';
     }
-    var saved = null;
-    try { saved = localStorage.getItem('occhio.lang'); } catch (e) {}
-    apply(saved === 'en' ? 'en' : 'it');
+    apply(root.lang === 'en' ? 'en' : 'it'); // set in the head, before the page was drawn
     button.addEventListener('click', function () {
       var next = root.lang === 'it' ? 'en' : 'it';
       apply(next);
