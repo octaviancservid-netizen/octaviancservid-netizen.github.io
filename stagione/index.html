@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fai la Stagione · Informativa sulla privacy</title>
+<meta name="description" content="Fai la Stagione: lavoro stagionale in Italia, al mare e in montagna. Informativa sulla privacy dell'app Android.">
+<meta name="theme-color" content="#FBBC05">
+<link rel="icon" href="icon.png" type="image/png">
+<script>
+  // Italian unless English was chosen before, or the browser is not set to Italian.
+  (function () {
+    var lang = null;
+    try { lang = localStorage.getItem('stagione.lang'); } catch (e) {}
+    if (lang !== 'it' && lang !== 'en') lang = /^it\b/i.test(navigator.language || '') ? 'it' : 'en';
+    document.documentElement.lang = lang;
+  })();
+</script>
+<style>
+  @font-face { font-family: "Jost"; src: url("jost-regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Jost"; src: url("jost-bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+  :root {
+    --sun: #FBBC05; --sun-pale: #FFF3CC; --ink: #1E1B3A; --slate: #5B5878;
+    --mist: #F0EFF7; --line: #DEDDE9; --lavender: #E4E0F7; --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  html {
+    background: var(--white); color: var(--ink); -webkit-text-size-adjust: 100%;
+    font-family: "Jost", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+  /* One language at a time. */
+  html[lang="it"] .en, html[lang="en"] .it { display: none; }
+
+  .band { background: var(--sun); }
+  header, .intro, main, footer { width: 100%; max-width: 760px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 22px; letter-spacing: -.02em; }
+  .brand img { width: 44px; height: 44px; border-radius: 12px; display: block; }
+  .lang {
+    width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
+    background: var(--ink); color: var(--white); font: 700 15px/1 inherit; letter-spacing: .04em;
+  }
+  .lang:focus-visible, main a:focus-visible, footer a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .intro { padding-top: 34px; padding-bottom: 40px; }
+  h1 { margin: 0; max-width: 14em; font-size: clamp(32px, 7vw, 50px); line-height: 1.04; font-weight: 700; letter-spacing: -.02em; }
+  .lead { margin: 14px 0 0; max-width: 32em; font-size: 19px; line-height: 1.45; }
+
+  main { padding-top: 36px; padding-bottom: 48px; }
+  h2 { margin: 0 0 6px; font-size: clamp(26px, 5vw, 34px); line-height: 1.1; font-weight: 700; letter-spacing: -.02em; scroll-margin-top: 16px; }
+  .updated { margin: 0 0 22px; color: var(--slate); font-size: 15px; line-height: 1.5; }
+  h3 { margin: 32px 0 8px; font-size: 20px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; }
+  p, li { font-size: 17px; line-height: 1.6; overflow-wrap: anywhere; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 1.2em; }
+  li { margin: 0 0 6px; }
+  strong { font-weight: 700; }
+  main a, footer a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .short { background: var(--lavender); border-radius: 20px; padding: 20px 22px 12px; margin: 0 0 8px; }
+  .short h3 { margin-top: 0; }
+
+  footer { margin-top: auto; padding-top: 20px; padding-bottom: 28px; border-top: 1px solid var(--line); color: var(--slate); }
+  footer p { margin: 0 0 6px; font-size: 15px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="band">
+  <header>
+    <a class="brand" href="./" aria-label="Fai la Stagione">
+      <img src="icon.png" alt="" width="44" height="44">
+      <span>Fai la Stagione</span>
+    </a>
+    <button class="lang" id="lang" type="button" aria-label="English">EN</button>
+  </header>
+  <div class="intro">
+    <h1>
+      <span class="it">Lavoro stagionale in Italia, al mare e in montagna.</span>
+      <span class="en">Seasonal work in Italy, by the sea and in the mountains.</span>
+    </h1>
+    <p class="lead">
+      <span class="it">Fai la Stagione è un’app per Android: mostra offerte di lavoro stagionale per i mesi in cui puoi lavorare e ti aiuta a mandare il tuo CV a hotel, stabilimenti e rifugi che scegli tu.</span>
+      <span class="en">Fai la Stagione is an Android app: it shows seasonal jobs for the months you can work and helps you send your CV to the hotels, beach clubs and mountain huts you choose.</span>
+    </p>
+  </div>
+</div>
+
+<main>
+  <h2 id="privacy"><span class="it">Informativa sulla privacy</span><span class="en">Privacy policy</span></h2>
+  <p class="updated">
+    <span class="it">Fai la Stagione per Android (com.octocode.stagione), di Octocode95 · Ultimo aggiornamento: 26 dicembre 2026</span>
+    <span class="en">Fai la Stagione for Android (com.octocode.stagione), by Octocode95 · Last updated: 26 December 2026</span>
+  </p>
+
+  <div class="short">
+    <h3><span class="it">In breve</span><span class="en">In short</span></h3>
+    <ul class="it">
+      <li>Nessun account. Lo sviluppatore non ha un server: il tuo CV, i tuoi dati e l’elenco delle candidature restano sul telefono.</li>
+      <li>Le candidature partono dal tuo indirizzo email, solo verso le strutture che scegli e solo quando le invii tu.</li>
+      <li>Se colleghi Gmail, l’app può soltanto inviare email a tuo nome. Non può leggere la tua posta.</li>
+      <li>L’app è gratuita e mostra annunci di Google AdMob, che usano l’ID pubblicità del telefono. L’app non passa ad AdMob il tuo CV, il tuo nome, la tua email o le tue candidature.</li>
+    </ul>
+    <ul class="en">
+      <li>No account. The developer has no server: your CV, your details and your list of applications stay on your phone.</li>
+      <li>Applications are sent from your own email address, only to the businesses you choose and only when you send them.</li>
+      <li>If you connect Gmail, the app can only send email in your name. It cannot read your mail.</li>
+      <li>The app is free and shows ads from Google AdMob, which use the phone’s advertising ID. The app does not pass your CV, your name, your email or your applications to AdMob.</li>
+    </ul>
+  </div>
+
+  <h3><span class="it">Chi è il titolare</span><span class="en">Who is responsible</span></h3>
+  <p class="it">Lo sviluppatore di Fai la Stagione, Octocode95 (il nome indicato su Google Play), è il titolare del trattamento dei dati descritti in questa pagina. Per domande o richieste sulla privacy scrivi a <a href="mailto:cservidoctavian@gmail.com">cservidoctavian@gmail.com</a>.</p>
+  <p class="en">The developer of Fai la Stagione, Octocode95 (the name shown on Google Play), is the controller of the data described on this page. For privacy questions or requests, write to <a href="mailto:cservidoctavian@gmail.com">cservidoctavian@gmail.com</a>.</p>
+
+  <h3><span class="it">Il tuo CV e i tuoi dati</span><span class="en">Your CV and your details</span></h3>
+  <div class="it">
+    <p>Per preparare le candidature l’app ti chiede alcune informazioni. Le scrivi tu e puoi cambiarle quando vuoi:</p>
+    <ul>
+      <li><strong>il tuo CV</strong>: un file PDF che carichi, oppure i dati che inserisci per crearlo nell’app (nome, telefono, email, città, data di nascita, nazionalità, patente, presentazione, esperienze, formazione, lingue, competenze);</li>
+      <li><strong>che cosa cerchi</strong>: i lavori, le lingue che parli, le stagioni già fatte, i mesi in cui puoi lavorare, le zone;</li>
+      <li><strong>le tue email</strong>: il testo della candidatura e, se vuoi, un indirizzo a cui ricevere le risposte.</li>
+    </ul>
+    <p>Tutto questo è salvato solo sul telefono, nello spazio privato dell’app. Lo sviluppatore non lo riceve e non può vederlo. Se hai attivato il backup di Android, questi dati sono inclusi nel backup del tuo account Google insieme agli altri dati dell’app.</p>
+  </div>
+  <div class="en">
+    <p>To prepare your applications the app asks you for some information. You enter it yourself and can change it whenever you like:</p>
+    <ul>
+      <li><strong>your CV</strong>: a PDF file you upload, or the details you enter to build it in the app (name, phone, email, town, date of birth, nationality, driving licence, profile, experience, education, languages, skills);</li>
+      <li><strong>what you are looking for</strong>: the jobs, the languages you speak, the seasons you have already worked, the months you can work, the areas;</li>
+      <li><strong>your emails</strong>: the text of your application and, if you wish, an address for replies.</li>
+    </ul>
+    <p>All of this is stored only on your phone, in the app’s private storage. The developer does not receive it and cannot see it. If Android backup is on, this data is included in the backup of your Google account together with the app’s other data.</p>
+  </div>
+
+  <h3><span class="it">Le email che invii</span><span class="en">The emails you send</span></h3>
+  <div class="it">
+    <p>Le strutture a cui scrivere le scegli tu. Prima dell’invio vedi l’elenco dei destinatari e il testo, e puoi cambiarli. Ogni struttura riceve una email separata con il testo della candidatura (con il tuo nome e il tuo telefono, se li hai indicati), il tuo CV in allegato e il tuo indirizzo email come mittente.</p>
+    <p>Puoi inviare in due modi:</p>
+    <ul>
+      <li><strong>Con l’app di posta del telefono.</strong> Fai la Stagione passa l’email già scritta all’app di posta che scegli: la invii da lì, con le regole di quell’app.</li>
+      <li><strong>Con Gmail, senza uscire dall’app.</strong> Se colleghi il tuo account Google, l’app chiede a Google due permessi: inviare email a tuo nome e conoscere l’indirizzo dell’account. Non può leggere, cercare o cancellare la tua posta. Le email vanno direttamente dal telefono a Gmail; la chiave di accesso resta sul telefono. Puoi scollegare l’account quando vuoi da «Opzioni di invio» nell’app o dalla <a href="https://myaccount.google.com/permissions">pagina dei permessi del tuo account Google</a>.</li>
+    </ul>
+    <p>Le strutture ricevono i tuoi dati perché glieli mandi tu: da quel momento ne rispondono loro, come per qualsiasi candidatura inviata per email.</p>
+    <p>L’uso che Fai la Stagione fa delle informazioni ricevute dalle API di Google rispetta la <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, compresi i requisiti di uso limitato.</p>
+  </div>
+  <div class="en">
+    <p>You choose the businesses to write to. Before sending you see the list of recipients and the text, and you can change both. Each business receives a separate email with the text of your application (with your name and phone number, if you gave them), your CV attached and your email address as the sender.</p>
+    <p>You can send in two ways:</p>
+    <ul>
+      <li><strong>With your phone’s mail app.</strong> Fai la Stagione hands the finished email to the mail app you choose: you send it from there, under that app’s rules.</li>
+      <li><strong>With Gmail, without leaving the app.</strong> If you connect your Google account, the app asks Google for two permissions: to send email in your name and to know the account’s address. It cannot read, search or delete your mail. Emails go straight from your phone to Gmail; the access key stays on your phone. You can disconnect the account at any time from “Opzioni di invio” in the app or from your <a href="https://myaccount.google.com/permissions">Google account’s permissions page</a>.</li>
+    </ul>
+    <p>The businesses receive your details because you send them: from then on they are responsible for them, as with any application sent by email.</p>
+    <p>Fai la Stagione’s use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+  </div>
+
+  <h3><span class="it">Lo storico delle candidature</span><span class="en">Your application history</span></h3>
+  <p class="it">L’app tiene l’elenco delle strutture a cui hai scritto: nome e indirizzo email della struttura, la data, se l’invio è riuscito e se ti hanno risposto (lo segni tu). Serve a non scrivere due volte alla stessa struttura e a ricordarti, con una notifica dopo dieci giorni senza risposta, di riscrivere. L’elenco resta sul telefono e la notifica nasce sul telefono: non passa da alcun server.</p>
+  <p class="en">The app keeps the list of businesses you have written to: the business’s name and email address, the date, whether the email went out and whether they answered (you tick that yourself). It is there so that you do not write to the same business twice and to remind you, with a notification after ten days without an answer, to write again. The list stays on your phone and the notification is created on your phone: no server is involved.</p>
+
+  <h3><span class="it">Offerte ed elenco delle strutture</span><span class="en">Jobs and the list of businesses</span></h3>
+  <div class="it">
+    <p>Le offerte di lavoro arrivano da un file pubblico preparato dallo sviluppatore, che l’app scarica da internet. La richiesta non dice chi sei né che cosa cerchi; come per qualsiasi sito, il server che ospita il file vede il tuo indirizzo IP.</p>
+    <p>L’elenco delle strutture è dentro l’app e si consulta senza internet. Viene da dati aperti: Overture Maps Foundation (CDLA-Permissive-2.0, con parti di Foursquare in Apache-2.0), Open Data Hub Alto Adige / LTS (CC0) e i confini comunali ISTAT (CC BY). Sei il titolare di una struttura e vuoi correggere o togliere i tuoi dati? Scrivi a <a href="mailto:cservidoctavian@gmail.com">cservidoctavian@gmail.com</a>.</p>
+  </div>
+  <div class="en">
+    <p>The job posts come from a public file prepared by the developer, which the app downloads from the internet. The request does not say who you are or what you are looking for; as with any website, the server hosting the file sees your IP address.</p>
+    <p>The list of businesses is inside the app and works without the internet. It comes from open data: Overture Maps Foundation (CDLA-Permissive-2.0, with Foursquare parts under Apache-2.0), Open Data Hub South Tyrol / LTS (CC0) and ISTAT municipal boundaries (CC BY). Do you run a business in the list and want your details corrected or removed? Write to <a href="mailto:cservidoctavian@gmail.com">cservidoctavian@gmail.com</a>.</p>
+  </div>
+
+  <h3><span class="it">Annunci</span><span class="en">Ads</span></h3>
+  <div class="it">
+    <p>Fai la Stagione è gratuita e mostra annunci. Li fornisce Google AdMob: possono arrivare da Google o dalle società pubblicitarie che lavorano con Google, elencate nel modulo del consenso. Per mostrare e misurare gli annunci e prevenire le frodi, Google e queste società ricevono: l’ID pubblicità del telefono e altri identificativi del dispositivo o dell’installazione, l’indirizzo IP (da cui possono ricavare una posizione approssimativa), informazioni sul dispositivo (marca, modello, versione di Android, lingua, tipo di rete), dati tecnici sul funzionamento dell’app, quando la apri e quali annunci sono stati mostrati o toccati. L’app non passa ad AdMob il tuo CV, il tuo nome, la tua email, il tuo telefono o l’elenco delle strutture a cui scrivi.</p>
+    <p>Nello Spazio economico europeo, nel Regno Unito e in Svizzera, al primo avvio l’app ti chiede che cosa preferisci con un modulo del consenso: puoi acconsentire, negare il consenso o scegliere finalità per finalità, e cambiare idea quando vuoi da «Opzioni di invio» nell’app. Se neghi il consenso, gli annunci non sono personalizzati e possono essercene meno. Puoi anche reimpostare o eliminare l’ID pubblicità nelle impostazioni di Android.</p>
+    <p>Per saperne di più: <a href="https://policies.google.com/technologies/partner-sites">come Google usa i dati delle app che usano i suoi servizi</a>.</p>
+  </div>
+  <div class="en">
+    <p>Fai la Stagione is free and shows ads. They are provided by Google AdMob: they can come from Google or from the advertising companies that work with Google, listed in the consent form. To show and measure ads and to prevent fraud, Google and these companies receive: the phone’s advertising ID and other device or installation identifiers, the IP address (from which they can derive an approximate location), information about the device (make, model, Android version, language, network type), technical data on how the app is running, when you open it and which ads were shown or tapped. The app does not pass your CV, your name, your email, your phone number or the list of businesses you write to on to AdMob.</p>
+    <p>In the European Economic Area, the United Kingdom and Switzerland, the app asks what you prefer with a consent form the first time you open it: you can consent, refuse, or choose purpose by purpose, and change your mind at any time from “Opzioni di invio” in the app. If you refuse, ads are not personalised and there may be fewer of them. You can also reset or delete the advertising ID in Android’s settings.</p>
+    <p>To find out more: <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from apps that use its services</a>.</p>
+  </div>
+
+  <h3><span class="it">Permessi ed età</span><span class="en">Permissions and age</span></h3>
+  <p class="it">L’app usa internet (offerte, invio con Gmail, annunci) e, se lo consenti, le notifiche (il promemoria per riscrivere). Non chiede la posizione, i contatti, la fotocamera né l’accesso ai tuoi file: il PDF del CV lo scegli tu con la finestra di Android. Fai la Stagione è pensata per chi ha almeno 18 anni e non è rivolta ai bambini.</p>
+  <p class="en">The app uses the internet (job posts, sending with Gmail, ads) and, if you allow them, notifications (the reminder to write again). It does not ask for your location, your contacts, the camera or access to your files: you pick the CV’s PDF yourself with Android’s file chooser. Fai la Stagione is meant for people aged 18 or over and is not directed at children.</p>
+
+  <h3><span class="it">Basi giuridiche, conservazione, trasferimenti</span><span class="en">Legal bases, retention, transfers</span></h3>
+  <div class="it">
+    <p><strong>Basi giuridiche (GDPR).</strong> Il tuo consenso, per gli annunci basati sui tuoi dati e per ciò che il modulo del consenso ti chiede: puoi revocarlo quando vuoi. L’esecuzione del servizio che chiedi: preparare e inviare le tue candidature. Il legittimo interesse a far funzionare l’app e a prevenire le frodi.</p>
+    <p><strong>Conservazione.</strong> I dati sul telefono restano finché non li cambi, cancelli i dati dell’app o la disinstalli. I dati presso Google e i suoi partner pubblicitari sono conservati per i tempi indicati nelle loro informative.</p>
+    <p><strong>Dove.</strong> Queste società possono trattare i dati anche fuori dallo Spazio economico europeo, ad esempio negli Stati Uniti, con le garanzie previste dal GDPR e descritte nelle loro informative.</p>
+  </div>
+  <div class="en">
+    <p><strong>Legal bases (GDPR).</strong> Your consent, for ads based on your data and for whatever the consent form asks you: you can withdraw it at any time. Performing the service you ask for: preparing and sending your applications. The legitimate interest in keeping the app working and preventing fraud.</p>
+    <p><strong>Retention.</strong> Data on your phone stays until you change it, clear the app’s data or uninstall the app. Data held by Google and its advertising partners is kept for the periods stated in their own policies.</p>
+    <p><strong>Where.</strong> These companies may process data outside the European Economic Area as well, for example in the United States, with the safeguards required by the GDPR and described in their policies.</p>
+  </div>
+
+  <h3 id="delete"><span class="it">Cancellare i tuoi dati</span><span class="en">Deleting your data</span></h3>
+  <p class="it">Per cancellare tutto ciò che l’app ha salvato apri le impostazioni di Android, poi App › Fai la Stagione › Spazio di archiviazione › Cancella dati, oppure disinstalla l’app. Per togliere all’app il permesso di inviare con Gmail usa «Scollega» in «Opzioni di invio» o la pagina dei permessi del tuo account Google. Le email già inviate restano alle strutture che le hanno ricevute: per farle cancellare scrivi a loro.</p>
+  <p class="en">To delete everything the app has stored, open Android’s settings, then Apps › Fai la Stagione › Storage › Clear data, or uninstall the app. To take away the app’s permission to send with Gmail, use “Scollega” in “Opzioni di invio” or your Google account’s permissions page. Emails you have already sent remain with the businesses that received them: to have those deleted, write to them.</p>
+
+  <h3><span class="it">I tuoi diritti</span><span class="en">Your rights</span></h3>
+  <p class="it">Puoi chiedere di accedere ai tuoi dati, di correggerli o cancellarli, di limitarne il trattamento o di opporti, di riceverne una copia, e puoi revocare un consenso già dato: scrivi a <a href="mailto:cservidoctavian@gmail.com">cservidoctavian@gmail.com</a>. Poiché Fai la Stagione non ha account e i tuoi dati restano sul telefono, di norma lo sviluppatore non ha dati che ti riguardano; per quelli trattati da Google puoi usare gli strumenti del tuo account Google e le impostazioni dell’ID pubblicità. Se ritieni che i tuoi diritti non siano stati rispettati puoi rivolgerti al <a href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</a> o all’autorità del tuo paese.</p>
+  <p class="en">You can ask to access your data, to have it corrected or deleted, to restrict or object to its processing, to receive a copy of it, and you can withdraw a consent you have given: write to <a href="mailto:cservidoctavian@gmail.com">cservidoctavian@gmail.com</a>. Because Fai la Stagione has no accounts and your data stays on your phone, the developer normally holds no data about you; for data processed by Google you can use your Google account’s tools and the advertising ID settings. If you believe your rights have not been respected you can contact the Italian data protection authority, the <a href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</a>, or the authority in your country.</p>
+
+  <h3><span class="it">Modifiche</span><span class="en">Changes</span></h3>
+  <p class="it">Se questa informativa cambia, la nuova versione viene pubblicata su questa pagina con la data di aggiornamento.</p>
+  <p class="en">If this policy changes, the new version is published on this page with its date.</p>
+</main>
+
+<footer>
+  <p>Fai la Stagione · com.octocode.stagione · Octocode95</p>
+  <p><a href="mailto:cservidoctavian@gmail.com">cservidoctavian@gmail.com</a></p>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var button = document.getElementById('lang');
+    function apply(lang) {
+      root.lang = lang;
+      button.textContent = lang === 'it' ? 'EN' : 'IT';
+      button.setAttribute('aria-label', lang === 'it' ? 'English' : 'Italiano');
+      document.title = lang === 'it'
+        ? 'Fai la Stagione · Informativa sulla privacy'
+        : 'Fai la Stagione · Privacy policy';
+    }
+    apply(root.lang === 'en' ? 'en' : 'it'); // set in the head, before the page was drawn
+    button.addEventListener('click', function () {
+      var next = root.lang === 'it' ? 'en' : 'it';
+      apply(next);
+      try { localStorage.setItem('stagione.lang', next); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>
