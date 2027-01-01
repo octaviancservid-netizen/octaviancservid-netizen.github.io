@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Occhio! · Avvisi autovelox per Android Auto</title>
+<title>Occhio! · Avvisi autovelox in Italia</title>
 <meta name="description" content="Occhio! ti avvisa prima di autovelox, Tutor e telecamere ai semafori mentre usi Android Auto. Solo Italia.">
 <meta name="theme-color" content="#111113">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -123,8 +123,8 @@
   <section class="hero">
     <div class="rings"><img src="sign.svg" alt="" width="140" height="140"></div>
     <h1>
-      <span class="it">Avvisi autovelox in Italia, su Android Auto.</span>
-      <span class="en">Speed camera alerts for Italy, on Android Auto.</span>
+      <span class="it">Avvisi autovelox in Italia, con il limite a voce.</span>
+      <span class="en">Speed camera alerts for Italy, with the limit spoken.</span>
     </h1>
     <p class="lead">
       <span class="it">Occhio! ti avvisa prima di autovelox, Tutor e telecamere ai semafori mentre guidi con Android Auto. Apri l’app e gli avvisi partono quando colleghi il telefono all’auto; con Premium partono da soli, anche ad app chiusa.</span>
@@ -304,8 +304,8 @@
       button.textContent = lang === 'it' ? 'EN' : 'IT';
       button.setAttribute('aria-label', lang === 'it' ? 'English' : 'Italiano');
       document.title = lang === 'it'
-        ? 'Occhio! · Avvisi autovelox per Android Auto'
-        : 'Occhio! · Speed camera alerts for Android Auto';
+        ? 'Occhio! · Avvisi autovelox in Italia'
+        : 'Occhio! · Speed camera alerts for Italy';
     }
     apply(root.lang === 'en' ? 'en' : 'it'); // set in the head, before the page was drawn
     button.addEventListener('click', function () {
